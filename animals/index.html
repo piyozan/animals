@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おもちとまめ</title>
+<meta name="claude:search" content="二匹の猫、おもちとまめを紹介するペット紹介ホームページ。写真をタップすると猫が鳴き、ふたりの仲良し度メーターが表示される。木の床とふわふわの毛並みを思わせる、あたたかい色と丸文字のデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top">おもちとまめ</a>
+  <nav>
+    <a href="#omochi">おもち</a>
+    <a href="#mame">まめ</a>
+    <a href="#futari">ふたり</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="hello">ようこそ、わが家へ</p>
+    <h1>おもちと<br>まめ</h1>
+    <p>2階の女王と、やんちゃな弟分。<br>わが家の猫たちを紹介します。</p>
+    <a class="btn" href="#omochi">ペットたち紹介を見る</a>
+  </div>
+  <div class="hero-photos">
+    <figure class="polaroid p1 meow" data-say="…なに？">
+      <img src="image/omochi.jpg" alt="振り返ってこちらを見るおもち">
+      <figcaption>おもち</figcaption>
+    </figure>
+    <figure class="polaroid p2 meow" data-say="にゃーん！">
+      <img src="image/mame.jpg" alt="撫でられて見上げるまめ">
+      <figcaption>まめ</figcaption>
+    </figure>
+  </div>
+  <svg class="paws" viewBox="0 0 200 60" aria-hidden="true"><g fill="currentColor"><use href="#paw" x="0" y="30"/><use href="#paw" x="50" y="5"/><use href="#paw" x="100" y="30"/><use href="#paw" x="150" y="5"/></g></svg>
+</section>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="paw"><ellipse cx="14" cy="18" rx="8" ry="7"/><circle cx="5" cy="8" r="3.4"/><circle cx="11" cy="3.5" r="3.4"/><circle cx="18" cy="3.5" r="3.4"/><circle cx="24" cy="8" r="3.4"/></g>
+  </defs>
+</svg>
+
+<main>
+  <h2 class="sec-title">ペットたち紹介</h2>
+
+  <article class="pet omochi fade" id="omochi">
+    <figure class="pet-photo meow" data-say="…なでてもいいよ">
+      <img src="image/omochi.jpg" alt="白地にグレーのキジ柄のおもち">
+    </figure>
+    <div class="pet-body">
+      <h3>おもち</h3>
+      <ul class="tags">
+        <li>シロキジ</li><li>♀ 女の子</li><li>5歳</li><li>2階の主</li>
+      </ul>
+      <p>わがままで自己中だ。</p>
+      <p>基本ずっと2階をナワバリとしており、次に紹介するまめがよく邪魔をして怒っている。早く仲良くならないものか。</p>
+      <p>サイト主とすごく仲がよく、おそらくサイト主だけしかこの子の本当の可愛さを理解していないだろう。</p>
+    </div>
+  </article>
+
+  <article class="pet mame fade" id="mame">
+    <figure class="pet-photo meow" data-say="あそんで！">
+      <img src="image/mame.jpg" alt="茶色のキジ柄に白が入ったまめ">
+    </figure>
+    <div class="pet-body">
+      <h3>まめ</h3>
+      <ul class="tags">
+        <li>キジ白</li><li>♂ 男の子</li><li>1歳</li><li>元・迷い猫</li>
+      </ul>
+      <p>次はこの子だ。</p>
+      <p>出会った当初はまだ仔猫だった。夏の暑い日に職場に迷い込み、放っておけなかったため実家に連れ帰って保護することになった。</p>
+      <p>やんちゃで活発なため、よく母親を困らせている。それを許せてしまうぐらい人懐っこくて可愛い。</p>
+    </div>
+  </article>
+</main>
+
+<section class="futari fade" id="futari">
+  <h2>ふたりの関係</h2>
+  <p>2階をめぐる攻防は今日も続いている。</p>
+  <div class="meter" role="img" aria-label="仲良し度 30%">
+    <div class="meter-label"><span>仲良し度</span><b id="pct">0%</b></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </div>
+  <p class="note">まだ修行中。早く仲良くならないものか。</p>
+  <div class="vs">
+    <div><img src="image/omochi.jpg" alt=""><span>おもち<br><small>守る側</small></span></div>
+    <b>vs</b>
+    <div><img src="image/mame.jpg" alt=""><span>まめ<br><small>攻める側</small></span></div>
+  </div>
+</section>
+
+<footer>
+  <svg viewBox="0 0 28 24" aria-hidden="true"><use href="#paw" fill="currentColor"/></svg>
+  <p>© おもちとまめ</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

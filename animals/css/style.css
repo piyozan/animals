@@ -1,0 +1,154 @@
+/* おもちとまめ — 木の床・ふわふわの毛並み・ピンクの鼻をイメージした配色 */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4ead9, #2a221b);        /* 木の床・ラグ */
+  --card: light-dark(#fffaf2, #362c23);
+  --ink: light-dark(#3b2c20, #f3e8d8);       /* こげ茶 */
+  --sub: light-dark(#7a6656, #c7b6a2);
+  --wood: light-dark(#c98d55, #b07a47);      /* フローリング */
+  --omochi: light-dark(#7d8794, #a9b2bd);    /* おもちのグレー */
+  --mame: light-dark(#a66c35, #d29a5e);      /* まめの茶トラ */
+  --nose: #ee8f97;                           /* 鼻のピンク */
+  --eye: #b7c25a;                            /* 緑の目 */
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 16px/1.8 "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Kosugi Maru", sans-serif;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ナビ */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 10px max(16px, calc((100% - 1100px) / 2));
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.logo { font-weight: 900; font-size: 20px; text-decoration: none; }
+.nav nav { display: flex; gap: 4px; }
+.nav nav a {
+  text-decoration: none; padding: 8px 14px; border-radius: 99px; font-weight: 700; font-size: 15px;
+}
+.nav nav a:hover, .nav nav a:focus-visible { background: var(--card); outline: none; }
+
+/* ヒーロー */
+.hero {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 32px;
+  max-width: 1100px; margin: 0 auto; padding: 40px 16px 72px;
+  min-height: min(88vh, 760px);
+}
+.hello { color: var(--mame); font-weight: 700; margin: 0; }
+.hero h1 { font-size: clamp(48px, 8vw, 84px); line-height: 1.05; font-weight: 900; margin: 8px 0 20px; }
+.hero-text > p:not(.hello) { color: var(--sub); font-size: 17px; }
+.btn {
+  display: inline-block; margin-top: 12px; padding: 14px 26px; border-radius: 99px;
+  background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 700;
+  transition: transform .2s;
+}
+.btn:hover, .btn:focus-visible { transform: translateY(-3px); }
+
+.hero-photos { position: relative; height: min(70vh, 560px); }
+.polaroid {
+  position: absolute; margin: 0; width: 58%;
+  background: #fffdf8; padding: 10px 10px 0; border-radius: 6px;
+  box-shadow: 0 14px 34px rgb(60 40 20 / .22);
+  cursor: pointer; transition: transform .35s;
+}
+.polaroid img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
+.polaroid figcaption { text-align: center; color: #3b2c20; font-weight: 700; padding: 8px 0 10px; }
+.p1 { left: 0; top: 0; transform: rotate(-6deg); }
+.p2 { right: 0; bottom: 0; transform: rotate(5deg); }
+.p1:hover { transform: rotate(-2deg) scale(1.03); z-index: 2; }
+.p2:hover { transform: rotate(1deg) scale(1.03); z-index: 2; }
+.paws { position: absolute; left: 16px; bottom: 16px; width: 140px; color: var(--wood); opacity: .5; }
+
+/* 紹介 */
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+.sec-title { text-align: center; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; font-weight: 900; margin: 0 0 40px; }
+.pet {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center;
+  background: var(--card); border-radius: 32px; padding: 28px; margin-bottom: 48px;
+  box-shadow: 0 6px 24px rgb(60 40 20 / .08);
+}
+.pet.mame { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.pet.mame .pet-photo { order: 2; }
+.pet-photo { margin: 0; border-radius: 24px; overflow: hidden; cursor: pointer; position: relative; }
+.pet-photo img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; transition: transform .5s; }
+.pet-photo:hover img { transform: scale(1.04); }
+.pet h3 { font-size: clamp(36px, 5vw, 52px); line-height: 1.05; margin: 0 0 14px; font-weight: 900; }
+.omochi h3 { color: var(--omochi); }
+.mame h3 { color: var(--mame); }
+.tags { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { padding: 4px 14px; border-radius: 99px; font-size: 14px; font-weight: 700; color: #fff; }
+.omochi .tags li { background: var(--omochi); }
+.mame .tags li { background: var(--mame); }
+.pet-body p { margin: 0 0 12px; max-width: 36em; }
+
+/* ふたりの関係 */
+.futari {
+  background: var(--wood); color: #fffaf2; text-align: center;
+  padding: 64px 16px 72px;
+}
+.futari h2 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0 0 8px; font-weight: 900; }
+.meter { max-width: 520px; margin: 28px auto 8px; text-align: left; }
+.meter-label { display: flex; justify-content: space-between; font-weight: 700; }
+.meter-label b { font-size: 28px; }
+.bar { height: 22px; border-radius: 99px; background: rgb(255 255 255 / .3); overflow: hidden; }
+.fill { height: 100%; width: 0; border-radius: 99px; background: var(--nose); transition: width 1.6s cubic-bezier(.2, .8, .2, 1); }
+.note { font-size: 14px; opacity: .9; }
+.vs { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 32px; flex-wrap: wrap; }
+.vs div { display: flex; align-items: center; gap: 12px; text-align: left; font-weight: 700; }
+.vs img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 4px solid #fffaf2; }
+.vs > b { font-size: 26px; font-weight: 900; }
+.vs small { font-weight: 500; opacity: .85; }
+
+footer { text-align: center; padding: 32px 16px; color: var(--sub); font-size: 14px; }
+footer svg { width: 28px; color: var(--wood); }
+footer p { margin: 4px 0 0; }
+
+/* 鳴き声ふきだし（JS） */
+.bubble {
+  position: absolute; z-index: 5; pointer-events: none;
+  background: #fffaf2; color: #3b2c20; font-weight: 700; font-size: 16px;
+  padding: 8px 16px; border-radius: 20px; white-space: nowrap;
+  box-shadow: 0 6px 16px rgb(0 0 0 / .18);
+  animation: pop 1.6s ease forwards;
+}
+@keyframes pop {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.6); }
+  15% { opacity: 1; transform: translate(-50%, -12px) scale(1); }
+  80% { opacity: 1; transform: translate(-50%, -20px); }
+  100% { opacity: 0; transform: translate(-50%, -32px); }
+}
+/* クリックの足あと（JS） */
+.pawprint { position: fixed; width: 26px; pointer-events: none; z-index: 20; color: var(--nose); animation: fadePaw 1s ease forwards; }
+@keyframes fadePaw { from { opacity: .9; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, -70%) scale(1.4); } }
+
+/* スクロールで表示（JS） */
+.fade { opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s; }
+.fade.show { opacity: 1; transform: none; }
+.no-js .fade { opacity: 1; transform: none; }
+
+/* スマホ */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); text-align: center; padding-top: 24px; min-height: 0; }
+  .hero-photos { height: 400px; max-width: 360px; width: 100%; margin: 0 auto; }
+  .paws { display: none; }
+  .pet, .pet.mame { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 18px; border-radius: 24px; }
+  .pet.mame .pet-photo { order: 0; }
+  .pet-photo img { aspect-ratio: 1 / 1; }
+}
